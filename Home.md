@@ -1,4 +1,4 @@
-# What is UM FingerVision?
+``````# What is UM FingerVision?
 
 The UM FingerVision project is a concept for a low cost camera based sensor used to detect shear and normal forces on a robotic gripper. The project at University of Michigan is an extension and redesign of the original FingerVision module designed by Chris Atkeson and Akihiko Yamaguchi at Carnegie Mellon University [1]. 
 
@@ -160,6 +160,14 @@ Dependency/Library | Usage
 OpenCV| Image Processing and Blob Detection
 ROS Kinetic | Communication between blob detection program 
 
+
+/***
+First Header | Second Header
+------------ | -------------
+Content from cell 1 | Content from cell 2
+Content in the first column | Content in the second column
+***/
+
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
 
 ```python
@@ -228,4 +236,3 @@ Available:  https://www.amazon.com/Arducam-Megapixels-Sensor-Camera-Raspberry/dp
 Available:https://www.amazon.com/dp/B00785WYP4/ref=cm_sw_r_cp_ep_dp_wEe6ybNG99H2M
 [f]	Silc-Pig Silicone Pigment 9-Pack Color Sampler
 Available: https://www.amazon.com/Silc-Pig-Silicone-Pigment-9-Pack-Sampler/dp/B005ZH0SFU/ref=sr_1_4?s=arts-crafts&ie=UTF8&qid=1524515441&sr=1-4&keywords=silicone+paint
-
