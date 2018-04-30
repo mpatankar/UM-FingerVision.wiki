@@ -5,7 +5,7 @@ The UM FingerVision project is a concept for a low cost camera based sensor used
 The fingertip sensor, shown in figure 1, senses the shear and normal forces applied to the front face of the fingertip. A major utility of such a mechanism is the ability to detect failure in grasps of target objects. 
 
 
-![](UM-FingerVision/images/Figure_1.png)
+![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_1.png)
 [[UM-FingerVision/images/Figure_1.png]]
 
 [[images/Figure_1.png]]
