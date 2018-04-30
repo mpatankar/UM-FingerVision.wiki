@@ -6,6 +6,9 @@ The fingertip sensor, shown in figure 1, senses the shear and normal forces appl
 
 
 ![](UM-FingerVision/images/Figure_1.png)
+[[UM-FingerVision/images/Figure_1.png]]
+
+[[images/Figure_1.png]]
 
 
 UM-FingerVision/images/Figure 10.png
