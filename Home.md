@@ -161,12 +161,12 @@ OpenCV| Image Processing and Blob Detection
 ROS Kinetic | Communication between blob detection program 
 
 
-/***
-First Header | Second Header
------------- | -------------
-Content from cell 1 | Content from cell 2
-Content in the first column | Content in the second column
-***/
+
+| First Header | Second Header |
+| ------------ | ------------- |
+| Content from cell 1 | Content from cell 2 |
+| Content in the first column | Content in the second column |
+
 
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
 
