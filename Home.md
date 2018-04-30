@@ -100,7 +100,7 @@ If there is excess silicone in the mold it will adhere to the silicone and as su
 Note, if at anytime during operation the silicone panel comes apart from the acrylic, it can be readily glued to the acrylic panel using any clear drying adhesive. To ensure that this does not alter the deformation of the membrane, only apply a small amount of the adhesive to the edges of the silicone and never directly atop or near any beads.
 
 
-# ASSEMBLY
+# Assembly
 
 The camera should initially be connected to a raspberry pi (details given in following sections). Once its operation is verified, the lens that is already connected to the camera should be removed with small pliers. Once this is finished, the camera should be placed on the mounting location, shown in figure 9, and fastened with non-expanding adhesive. 
 
@@ -142,3 +142,82 @@ To combat this issue, a second algorithm was implemented to isolate measurements
 3.If it is determined that a shear force is being applied in a direction not parallel with the x or z axes, the displacements, dx and dz are run through a PCA module to determine the first and second principal components. 
 4.The variance along the principal component most orthogonal to the direction of the shear is taken.
 5.The recorded variance (either through PCA or without) is multiplied by a constant to determine the measured normal force 
+
+This new approach will give an accurate measurement of the normal force when a pure normal force is applied (the variance along the x and z axes should increase and be roughly the same with each other). The new approach also provides an accurate measurement in a pure shear is present (The variance of axis or principal component orthogonal to the shear force should be near zero). If both shear and normal forces are present, the variance of the axis or principal component orthogonal to the direction of the shear force should directly relate to the amount of normal force applied.
+
+Picture 12
+
+The algorithm utilizes multiple dependencies, most notably OpenCV for operation with the camera and the ROS kinetic library for passing data between programs. The dependencies are summarized in table 1. 
+
+table 1
+
+The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
+
+```python
+roscd  fv_standalone
+rosrun fv_standalone fv_node
+```
+
+Various programs then interface with the ROS node to process the bead data. The main script uses the bead data and, along with the fitting constants, outputs a “Wrench”, defined as a six coordinate array defining XYZ force and XYZ torque. This script can be run with the following command: 
+
+```python
+cd fv_standalone/src
+```
+For the Euclidean Norm implementation of the algorithm:
+
+```python
+python vs_test_force.py
+```
+
+For the PCA implementation of the algorithm:
+```python
+python vs_force_pca.py
+```
+
+These programs currently print the results of the force calculations. Although a separate ROS message could be added if the transmission of this data is desired.
+
+# Calibration
+
+In order to calibrate the sensor, a holding block and a set of tilted holders must be manufactured.  These calibration blocks were manufactured in the Form2. The holding block mounts to the fingertip via two 8-32 X 3/8 Socket Head Cap screws. This block then fits into the set of tilted holding blocks which angle the fingertip at 15,30 and 45 degrees in either one or two axis. Along with rotation of the holding block, this generates 13 possible configurations of the calibration set, shown in figure 13. 
+
+picture 13
+
+In order to calibrate, several masses should be selected and weighted. A set of calibration tests can be constructed by choosing one such mass and one calibration block. Then the data for the given calibration test is to be inputted into a config file test_config.json. Each calibration configuration is represented by a json list of 4 floats: mass of the weight in grams, rotation of the sensor in the x direction (in degrees), rotation of the sensor in the y direction (in degrees), torque on the sensor. Although torque is included in the configuration file, no calibration is currently being done on torque measurements.  Once the tests are saved in the config file, a test set can be generated:
+
+``` python
+cd fv_standalone/src
+python gentests.py -j test_config.json
+```
+
+This command will generate a test set consisting of json files containing expected shear and normal forces and recorded blob displacements. The script also saves images of the dots under certain configurations. 
+
+After the generation of a test set, linear coefficients for each force direction can be determined by running the following python script:
+
+```python
+python optimize.py
+```
+This script scans through each json file in the test set and fits a linear least squares curve to the displacements vs expected force data. These coefficients can then be placed in the fscale[] list in the vs_test_force.py and vs_force_pca.py scripts.
+
+# Appendix
+
+[1] 	A. Yamaguchi and C. G. Atkeson, “Implementing tactile behaviors using FingerVision,” 2017 IEEE-RAS 17th International Conference on Humanoid Robotics (Humanoids), 2017.
+
+[2] 	“Durable Photopolymer Resin for Form 2 (FLDUCL01 MATERIAL PROPERTIES),” rep., 2017.
+
+
+# Material Sources
+
+[a] 	Arducam 1/4 Inch 5 Megapixels Sensor Spy Camera Module with Flex Cable, (5MPixel sensor with Omnivision OV5647 sensor in a fixed-focus lens)
+Available:  https://www.amazon.com/Arducam-Megapixels-Sensor-Camera-Raspberry/dp/B012QRGUCQ
+[b]	1/3"~1/7.5" 1.08mm 12Megapixel M7x0.35 mount 206degree fisheye lens, wide angle lens for OV4689 OV7251
+	Available: http://www.ccom-tech.com/sale-9548370-1-3-1-7-5-1-08mm-12megapixel-m7x0-35-mount-206degree-fisheye-lens-wide-angle-lens-for-ov4689-ov7251.html
+[c]	XP-565 Silicone from Silicones Inc.
+	Available: http://www.silicones-inc.com/index.php/about/product-datasheets/addition-cure-silicone-products-data-sheets/
+[d]	ComposiMold (Original)
+	Available: http://composimoldstore.com
+[e] 	American Crafts 27352 Microbeads, Black
+Available:https://www.amazon.com/dp/B00785WYP4/ref=cm_sw_r_cp_ep_dp_wEe6ybNG99H2M
+[f]	Silc-Pig Silicone Pigment 9-Pack Color Sampler
+Available: https://www.amazon.com/Silc-Pig-Silicone-Pigment-9-Pack-Sampler/dp/B005ZH0SFU/ref=sr_1_4?s=arts-crafts&ie=UTF8&qid=1524515441&sr=1-4&keywords=silicone+paint
+
+
