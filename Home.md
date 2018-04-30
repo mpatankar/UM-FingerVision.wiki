@@ -25,9 +25,9 @@ The construction of sensors for robotic end effectors is a well developed study,
 The sensor is constructed out of four components:
 
 1. Camera module [a]
-2.Fingertip housing
-3.Fisheye lens [b]
-4.Fingertip front panel
+2. Fingertip housing
+3. Fisheye lens [b]
+4. Fingertip front panel
 
 With the exception of the camera module, which is unprocessed after purchase, each component requires some preprocessing before assembly. These processing steps are handled in the subsections below. 
 
@@ -131,17 +131,21 @@ In theory, shear forces (in the x and z direction) can be inferred from the aver
 
 Thus, to extract normal forces reliably, two algorithms were implemented. The first approach was the same approach used by Atkeson’s team for deriving normal forces: that of computing the Euclidean norm of the two shear displacements. The approach works in the following way:
 
-MATHHHHH
+1. A local “displacement” in the y direction is calculated as follows: dy= \sqrt{dx^2+dz^2} 
+2. The displacement is multiplied by a predetermined constant to get the local normal force:
+fy=cy \times dy
+3. The local normal forces are averaged to get a global normal force
+
 
 This approach works particularly well when pure normal forces are applied (Figure 11.a) as a positive normal force will be registered, but zero shear forces are measured as the average displacements cancel each other out. However, the normal force measurement is less accurate, or even erroneous when shear forces are present. If for example a pure shear is applied (Figure 11.b) the sensor will register a positive normal force even when no normal forces are present.
 
 To combat this issue, a second algorithm was implemented to isolate measurements in the shear and normal directions. The algorithm makes use of the fact that normal forces on the sensor cause a divergence in the dots from the center of the sensor. This divergence can be captured through Principal Component Analysis (PCA) in the following manner:
 
-1.The mean of dx and dz are also computed to determine directions of any shear forces applied
-2.If only normal forces are present or shear forces are parallel with the x or z axis, the variance of the direction orthogonal to the direction of the shear is taken.
-3.If it is determined that a shear force is being applied in a direction not parallel with the x or z axes, the displacements, dx and dz are run through a PCA module to determine the first and second principal components. 
-4.The variance along the principal component most orthogonal to the direction of the shear is taken.
-5.The recorded variance (either through PCA or without) is multiplied by a constant to determine the measured normal force 
+1. The mean of dx and dz are also computed to determine directions of any shear forces applied
+2. If only normal forces are present or shear forces are parallel with the x or z axis, the variance of the direction orthogonal to the direction of the shear is taken.
+3. If it is determined that a shear force is being applied in a direction not parallel with the x or z axes, the displacements, dx and dz are run through a PCA module to determine the first and second principal components. 
+4. The variance along the principal component most orthogonal to the direction of the shear is taken.
+5. The recorded variance (either through PCA or without) is multiplied by a constant to determine the measured normal force 
 
 This new approach will give an accurate measurement of the normal force when a pure normal force is applied (the variance along the x and z axes should increase and be roughly the same with each other). The new approach also provides an accurate measurement in a pure shear is present (The variance of axis or principal component orthogonal to the shear force should be near zero). If both shear and normal forces are present, the variance of the axis or principal component orthogonal to the direction of the shear force should directly relate to the amount of normal force applied.
 
@@ -149,7 +153,12 @@ Picture 12
 
 The algorithm utilizes multiple dependencies, most notably OpenCV for operation with the camera and the ROS kinetic library for passing data between programs. The dependencies are summarized in table 1. 
 
-table 1
+
+Table 1: Dependencies required for tactile sensing algorithm
+Dependency/Library | Usage
+:---:|:---
+OpenCV| Image Processing and Blob Detection
+ROS Kinetic | Communication between blob detection program 
 
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
 
@@ -219,5 +228,4 @@ Available:  https://www.amazon.com/Arducam-Megapixels-Sensor-Camera-Raspberry/dp
 Available:https://www.amazon.com/dp/B00785WYP4/ref=cm_sw_r_cp_ep_dp_wEe6ybNG99H2M
 [f]	Silc-Pig Silicone Pigment 9-Pack Color Sampler
 Available: https://www.amazon.com/Silc-Pig-Silicone-Pigment-9-Pack-Sampler/dp/B005ZH0SFU/ref=sr_1_4?s=arts-crafts&ie=UTF8&qid=1524515441&sr=1-4&keywords=silicone+paint
-
 
