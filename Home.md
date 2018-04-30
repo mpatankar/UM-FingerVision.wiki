@@ -5,6 +5,8 @@ The UM FingerVision project is a concept for a low cost camera based sensor used
 The fingertip sensor, shown in figure 1, senses the shear and normal forces applied to the front face of the fingertip. A major utility of such a mechanism is the ability to detect failure in grasps of target objects. 
 
 ![](images/Figure_1.png)
+![Hello](images/Figure_1.jpeg)
+![](images/Figure 2.png)
 
 By comparing the shear force transduced by the sensor to expected shear force from the target object, the sensor can determine if the object is still held by the manipulator. This is of chief importance for the manipulation of deformable objects wherein a visual verification of grasp does not imply the force closure of the grasp, as the object may not have sufficient rigidity in the given grasp configuration. Additionally, the sensor has the capability of localizing the object on front panel of the fingertip, though this capability has yet to be reliably modeled. 
 
@@ -152,10 +154,15 @@ The algorithm utilizes multiple dependencies, most notably OpenCV for operation 
 
 Table 1: Dependencies required for tactile sensing algorithm
 | Dependency/Library | Usage |
-|:---:|:---|
-| OpenCV| Image Processing and Blob Detection |
+| :---: | :--- |
+| OpenCV | Image Processing and Blob Detection |
 | ROS Kinetic | Communication between blob detection program |
 
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
 
 
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
@@ -210,5 +217,4 @@ This script scans through each json file in the test set and fits a linear least
 [1] 	A. Yamaguchi and C. G. Atkeson, “Implementing tactile behaviors using FingerVision,” 2017 IEEE-RAS 17th International Conference on Humanoid Robotics (Humanoids), 2017.
 
 [2] 	“Durable Photopolymer Resin for Form 2 (FLDUCL01 MATERIAL PROPERTIES),” rep., 2017.
-
 
