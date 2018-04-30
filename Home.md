@@ -1,4 +1,4 @@
-``````# What is UM FingerVision?
+# What is UM FingerVision?
 
 The UM FingerVision project is a concept for a low cost camera based sensor used to detect shear and normal forces on a robotic gripper. The project at University of Michigan is an extension and redesign of the original FingerVision module designed by Chris Atkeson and Akihiko Yamaguchi at Carnegie Mellon University [1]. 
 
