@@ -4,9 +4,7 @@ The UM FingerVision project is a concept for a low cost camera based sensor used
 
 The fingertip sensor, shown in figure 1, senses the shear and normal forces applied to the front face of the fingertip. A major utility of such a mechanism is the ability to detect failure in grasps of target objects. 
 
-
 picture 1
-
 
 By comparing the shear force transduced by the sensor to expected shear force from the target object, the sensor can determine if the object is still held by the manipulator. This is of chief importance for the manipulation of deformable objects wherein a visual verification of grasp does not imply the force closure of the grasp, as the object may not have sufficient rigidity in the given grasp configuration. Additionally, the sensor has the capability of localizing the object on front panel of the fingertip, though this capability has yet to be reliably modeled. 
 
@@ -24,9 +22,9 @@ The construction of sensors for robotic end effectors is a well developed study,
 
 The sensor is constructed out of four components:
 
-1. Camera module [a]
+1. [Camera module](https://www.amazon.com/Arducam-Megapixels-Sensor-Camera-Raspberry/dp/B012QRGUCQ)
 2. Fingertip housing
-3. Fisheye lens [b]
+3. [Fisheye lens](http://www.ccom-tech.com/sale-9548370-1-3-1-7-5-1-08mm-12megapixel-m7x0-35-mount-206degree-fisheye-lens-wide-angle-lens-for-ov4689-ov7251.html)
 4. Fingertip front panel
 
 With the exception of the camera module, which is unprocessed after purchase, each component requires some preprocessing before assembly. These processing steps are handled in the subsections below. 
@@ -45,7 +43,7 @@ After the fingertip was printed, it was then sprayed with matte black paint in o
 
 ## Fisheye lens
 
-The fisheye lens is a 130108MPF-M7[b] lens. This lens, while designed for the form factor of the listed camera module, is threaded to an M6 screw, which including thread pitch has an inner diameter of 6.23mm. By comparison, the M7 threaded lens has experimentally measure outer diameter of 6.67mm. As such, the outer diameter of the lens must be turned down to fit into the housing of the camera. This was done with a lathe and a standard 10mm collet. 
+The fisheye lens is a [130108MPF-M7](http://www.ccom-tech.com/sale-9548370-1-3-1-7-5-1-08mm-12megapixel-m7x0-35-mount-206degree-fisheye-lens-wide-angle-lens-for-ov4689-ov7251.html) lens. This lens, while designed for the form factor of the listed camera module, is threaded to an M6 screw, which including thread pitch has an inner diameter of 6.23mm. By comparison, the M7 threaded lens has experimentally measure outer diameter of 6.67mm. As such, the outer diameter of the lens must be turned down to fit into the housing of the camera. This was done with a lathe and a standard 10mm collet. 
 
 It should be noted that though the lens has with it a matching M7 mounting module, the process of removing the existing lens mounting module is sensitive and has an extremely high likelihood of destroying the camera. As such, altering the lens is the preferred method of manufacture. 
 
@@ -58,10 +56,10 @@ Picture 3
 The fingertip front panel requires significant manufacturing time. The materials required in the process are listed below:
 
 1. 2mm thickness acrylic plate
-2. Silicones, Inc. XP- 565, transparent, shore hardness A-16[c]
-3. ComposiMold[d]
-4. Black American Craft 1mm diameter Microbeads [e]
-5. White silicone pigment [f]
+2. [Silicones, Inc. XP- 565, transparent, shore hardness A-16](http://www.silicones-inc.com/index.php/about/product-datasheets/addition-cure-silicone-products-data-sheets/)
+3. [ComposiMold](http://composimoldstore.com)
+4. [Black American Craft 1mm diameter Microbeads](https://www.amazon.com/dp/B00785WYP4/ref=cm_sw_r_cp_ep_dp_wEe6ybNG99H2M)
+5. [White silicone pigment](https://www.amazon.com/Silc-Pig-Silicone-Pigment-9-Pack-Sampler/dp/B005ZH0SFU/ref=sr_1_4?s=arts-crafts&ie=UTF8&qid=1524515441&sr=1-4&keywords=silicone+paint)
 
 The 2mm thickness acrylic plate was cut using a laser cutter according the dimensions given in both STL and PRT files under the name acrylic_plate.stl(prt). The acrylic plate is cut into a rectangle, which after machine tolerance is 1.15748in by 1.30in. The first of these dimensions, thereafter called the main axis is the key dimension of the panel as it engages with the snap fit components on the housing. 
 
@@ -131,11 +129,9 @@ In theory, shear forces (in the x and z direction) can be inferred from the aver
 
 Thus, to extract normal forces reliably, two algorithms were implemented. The first approach was the same approach used by Atkeson’s team for deriving normal forces: that of computing the Euclidean norm of the two shear displacements. The approach works in the following way:
 
-1. A local “displacement” in the y direction is calculated as follows: dy= \sqrt{dx^2+dz^2} 
-2. The displacement is multiplied by a predetermined constant to get the local normal force:
-fy=cy \times dy
+1. A local “displacement” in the y direction is calculated as follows: dy= sqrt(dx^2+dz^2) 
+2. The displacement is multiplied by a predetermined constant to get the local normal force: fy=cy *dy
 3. The local normal forces are averaged to get a global normal force
-
 
 This approach works particularly well when pure normal forces are applied (Figure 11.a) as a positive normal force will be registered, but zero shear forces are measured as the average displacements cancel each other out. However, the normal force measurement is less accurate, or even erroneous when shear forces are present. If for example a pure shear is applied (Figure 11.b) the sensor will register a positive normal force even when no normal forces are present.
 
@@ -155,17 +151,11 @@ The algorithm utilizes multiple dependencies, most notably OpenCV for operation 
 
 
 Table 1: Dependencies required for tactile sensing algorithm
-Dependency/Library | Usage
-:---:|:---
-OpenCV| Image Processing and Blob Detection
-ROS Kinetic | Communication between blob detection program 
+| Dependency/Library | Usage |
+|:---:|:---|
+| OpenCV| Image Processing and Blob Detection |
+| ROS Kinetic | Communication between blob detection program |
 
-
-
-| First Header | Second Header |
-| ------------ | ------------- |
-| Content from cell 1 | Content from cell 2 |
-| Content in the first column | Content in the second column |
 
 
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
@@ -222,17 +212,3 @@ This script scans through each json file in the test set and fits a linear least
 [2] 	“Durable Photopolymer Resin for Form 2 (FLDUCL01 MATERIAL PROPERTIES),” rep., 2017.
 
 
-# Material Sources
-
-[a] 	Arducam 1/4 Inch 5 Megapixels Sensor Spy Camera Module with Flex Cable, (5MPixel sensor with Omnivision OV5647 sensor in a fixed-focus lens)
-Available:  https://www.amazon.com/Arducam-Megapixels-Sensor-Camera-Raspberry/dp/B012QRGUCQ
-[b]	1/3"~1/7.5" 1.08mm 12Megapixel M7x0.35 mount 206degree fisheye lens, wide angle lens for OV4689 OV7251
-	Available: http://www.ccom-tech.com/sale-9548370-1-3-1-7-5-1-08mm-12megapixel-m7x0-35-mount-206degree-fisheye-lens-wide-angle-lens-for-ov4689-ov7251.html
-[c]	XP-565 Silicone from Silicones Inc.
-	Available: http://www.silicones-inc.com/index.php/about/product-datasheets/addition-cure-silicone-products-data-sheets/
-[d]	ComposiMold (Original)
-	Available: http://composimoldstore.com
-[e] 	American Crafts 27352 Microbeads, Black
-Available:https://www.amazon.com/dp/B00785WYP4/ref=cm_sw_r_cp_ep_dp_wEe6ybNG99H2M
-[f]	Silc-Pig Silicone Pigment 9-Pack Color Sampler
-Available: https://www.amazon.com/Silc-Pig-Silicone-Pigment-9-Pack-Sampler/dp/B005ZH0SFU/ref=sr_1_4?s=arts-crafts&ie=UTF8&qid=1524515441&sr=1-4&keywords=silicone+paint
