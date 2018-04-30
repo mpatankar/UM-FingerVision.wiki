@@ -6,7 +6,9 @@ The fingertip sensor, shown in figure 1, senses the shear and normal forces appl
 
 ![](UM-FingerVision/master/images/Figure_1.png)
 ![](UM-FingerVision/images/Figure_1.jpeg)
-![]([images/Figure 10.png])
+[[images/Figure 10.png]]
+[[UM-FingerVision/master/images/Figure_1.png]]
+
 
 By comparing the shear force transduced by the sensor to expected shear force from the target object, the sensor can determine if the object is still held by the manipulator. This is of chief importance for the manipulation of deformable objects wherein a visual verification of grasp does not imply the force closure of the grasp, as the object may not have sufficient rigidity in the given grasp configuration. Additionally, the sensor has the capability of localizing the object on front panel of the fingertip, though this capability has yet to be reliably modeled. 
 
@@ -153,25 +155,15 @@ The algorithm utilizes multiple dependencies, most notably OpenCV for operation 
 
 
 Table 1: Dependencies required for tactile sensing algorithm
-| Dependency/Library | Usage |
-|:---:| :--- |
-| OpenCV | Image Processing and Blob Detection |
-| ROS Kinetic | Communication between blob detection program |
 
 | Dependency/Library | Usage |
 |:---:|:--- |
 | OpenCV | Image Processing and Blob Detection |
 | ROS Kinetic | Communication between blob detection program |
 
-| Dependency/Library | Usage |
-|:---:|:---- |
-| OpenCV | Image Processing and Blob Detection |
-| ROS Kinetic | Communication between blob detection program |
 
-| Dependency/Library |  Usage           |
-|:-------------:| ------------- |
-|OpenCV      | Image Processing and Blob Detection |
-| ROS Kinetic      | Communication between blob detection program      |
+
+
 
 
 
