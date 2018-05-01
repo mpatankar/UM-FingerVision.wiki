@@ -1,4 +1,4 @@
-# Page Overview
+#Page Overview
 - [What is UM FingerVision?](#what-is-um-fingervision-)
 - [Tactile Sensors: A Background](#tactile-sensors--a-background)
 - [Manufacturing](#manufacturing)
@@ -10,7 +10,10 @@
 - [Assembly](#assembly)
 - [Hardware](#hardware)
 - [Algorithmic Operating Principles](#algorithmic-operating-principles)
-- [Calibration](#calibration)
+  * [Dot Tracking](#dot-tracking)
+  * [Force Conversion](#force-conversion)
+  * [Using the sensor for force measurements](#using-the-sensor-for-force-measurements)
+  * [Calibrating the sensor](#calibrating-the-sensor)
 - [Appendix](#appendix)
 
 # What is UM FingerVision?
@@ -142,8 +145,10 @@ In addition to peripherals for controlling and monitoring the sensor, LEDs are a
 
 The sensor operates by detecting the initial position of the beads embedded in the fingertip front panel and then monitoring the displacement of the beads due to the deformation of the silicone surface while the fingertip applies force to an object. This displacement is then detected and converted to a force computation. 
 
+## Dot Tracking
 To track the beads and thereby compute their displacement, OpenCV’s blob detection class, SimpleBlobDetector is used. This module tracks blobs in a sample image by generating a set of binary images based on a set of intensity thresholds. The centers of various blobs in each binary image is averaged (between the images) to derive a set of key points in the image. The key points are then filtered for various parameters: notably convexity, area and circularity, resulting in a filter corresponding to the location of the beads in the image.  
 
+## Force Conversion
 The current algorithm assumes linear dependence between the average displacement of the beads and the average force applied to the fingertip panel. As such, the calculated displacement is multiplied by a constant gain, previously determined experimentally, to derive and estimated force. These constants are determined using the calibration procedure as dictated in the calibration section. 
 
 The algorithm assumes independent deformation in each axis of deformation. Using the coordinate system provided in figure 10 below, the shear force detected corresponds to the force in the x-z plane; normal force is normal to this plane.  
@@ -164,20 +169,17 @@ This approach works particularly well when pure normal forces are applied (Figur
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_11.png)
 *Figure 11: Four beads under pure normal force (left), Four beads under pure shear (center), Four beads under shear and normal force (right)*
 
-To combat this issue, a second algorithm was implemented to isolate measurements in the shear and normal directions. The algorithm makes use of the fact that normal forces on the sensor cause a divergence in the dots from the center of the sensor. This divergence can be captured through Principal Component Analysis (PCA) in the following manner:
+In an attempt to combat this issue, a second algorithm was implemented to better isolate measurements in the shear and normal directions. The algorithm makes use of the fact that normal forces on the sensor cause a divergence in the dots from the center of the sensor. This divergence can be captured by the standard deviation of the dots from the center of the shear force on the sensor.
 
-1. The mean of dx and dz are also computed to determine directions of any shear forces applied
-2. If only normal forces are present or shear forces are parallel with the x or z axis, the variance of the direction orthogonal to the direction of the shear is taken.
-3. If it is determined that a shear force is being applied in a direction not parallel with the x or z axes, the displacements, dx and dz are run through a PCA module to determine the first and second principal components. 
-4. The variance along the principal component most orthogonal to the direction of the shear is taken.
-5. The recorded variance (either through PCA or without) is multiplied by a constant to determine the measured normal force 
-
-This new approach will give an accurate measurement of the normal force when a pure normal force is applied (the variance along the x and z axes should increase and be roughly the same with each other). The new approach also provides an accurate measurement in a pure shear is present (The variance of axis or principal component orthogonal to the shear force should be near zero). If both shear and normal forces are present, the variance of the axis or principal component orthogonal to the direction of the shear force should directly relate to the amount of normal force applied.
+1. The mean of dx and dz are also computed to determine directions of shear forces applied (and thus the center of all the dot movements)
+2. The (euclidean distance)^2 of each dot from this center point is taken (cx-dx)^2+(cz-dz)^2
+3. all the distance^2 values are averaged and the square root of the result is taken (obtaining the standard deviation of the dot distances from the shear center).
+4. This standard deviation is correlated with a normal force measurement on the sensor
 
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_12.png)
 *Figure 12: Sample Axis given by PCA analysis*
 
-#Computational Architecture
+#How to Use
 
 The algorithm utilizes multiple dependencies, most notably OpenCV for operation with the camera and the ROS kinetic library for passing data between programs. The dependencies are summarized in table 1. 
 
@@ -190,7 +192,7 @@ Table 1: Dependencies required for tactile sensing algorithm
 | ROS Kinetic | Communication between blob detection program |
 
 
-
+## Using the sensor for force measurements
 The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
 
 ```python
@@ -216,7 +218,7 @@ python vs_force_pca.py
 
 These programs currently print the results of the force calculations. Although a separate ROS message could be added if the transmission of this data is desired.
 
-# Calibration
+## Calibrating the sensor
 
 In order to calibrate the sensor, a holding block and a set of tilted holders must be manufactured.  These calibration blocks were manufactured in the Form2. The holding block mounts to the fingertip via two 8-32 X 3/8 Socket Head Cap screws. This block then fits into the set of tilted holding blocks which angle the fingertip at 15,30 and 45 degrees in either one or two axis. Along with rotation of the holding block, this generates 13 possible configurations of the calibration set, shown in figure 13. 
 
