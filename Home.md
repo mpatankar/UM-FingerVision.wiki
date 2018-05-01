@@ -171,6 +171,7 @@ This approach works particularly well when pure normal forces are applied (Figur
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_11.png)
 *Figure 11: Four beads under pure normal force (left), Four beads under pure shear (center), Four beads under shear and normal force (right)*
 
+## Attempt to isolate shear and normal forces
 In an attempt to combat this issue, a second algorithm was implemented to better isolate measurements in the shear and normal directions. The algorithm makes use of the fact that normal forces on the sensor cause a divergence in the dots from the center of the sensor. This divergence can be captured by the standard deviation of the dots from the center of the shear force on the sensor.
 
 1. The mean of dx and dz are also computed to determine directions of shear forces applied (and thus the center of all the dot movements)
@@ -191,26 +192,23 @@ Table 1: Dependencies required for tactile sensing algorithm
 
 | Dependency/Library | Usage |
 |:---:|:--- |
-| OpenCV | Image Processing and Blob Detection |
+| OpenCV3 | Image Processing and Blob Detection |
 | ROS Kinetic | Communication between blob detection program |
+| Python 2.7 | If Using Provided Scripts |
 
 ## Using the sensor for force measurements
-The software consists of a ROS publisher node which performs the dot tracking (this is a lightly modified version of the [simple_blob_tracker4](https://github.com/akihikoy/optskin/blob/master/standalone/simple_blob_tracker4.cpp) from Atkeson's and Yamaguchi's fingervision repository The ROS node can be instantiated with the command:
+The software consists of a ROS publisher node which performs the dot tracking (this is a lightly modified version of the [simple_blob_tracker4](https://github.com/akihikoy/optskin/blob/master/standalone/simple_blob_tracker4.cpp) from Atkeson's and Yamaguchi's fingervision repository) and a ROS subscriber node that translates dot movements to forces. The ROS publisher node can be instantiated with the command:
 
 ```python
 roscd  fv_standalone
 rosrun fv_standalone fv_node
 ```
 
-Various programs then interface with the ROS node to process the bead data. The main script uses the bead data and, along with the fitting constants, outputs a “Wrench”, defined as a six coordinate array defining XYZ force and XYZ torque. This script can be run with the following command: 
+The subscriber node can be run with the following command: 
 
 ```python
 cd fv_standalone/src
-```
-For the Euclidean Norm implementation of the algorithm:
-
-```python
-python vs_test_force.py
+python vs_test_force.py -y [norm|dist]
 ```
 
 For the PCA implementation of the algorithm:
