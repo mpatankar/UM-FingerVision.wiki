@@ -1,4 +1,5 @@
 # Page Overview
+- [Page Overview](#page-overview)
 - [What is UM FingerVision?](#what-is-um-fingervision-)
 - [Tactile Sensors: A Background](#tactile-sensors--a-background)
 - [Manufacturing](#manufacturing)
@@ -12,6 +13,7 @@
 - [Algorithmic Operating Principles](#algorithmic-operating-principles)
   * [Dot Tracking](#dot-tracking)
   * [Force Conversion](#force-conversion)
+  * [Attempt to isolate shear and normal forces](#attempt-to-isolate-shear-and-normal-forces)
 - [Usage Guide](#usage-guide)
   * [Software dependencies](#software-dependencies)
   * [Using the sensor for force measurements](#using-the-sensor-for-force-measurements)
@@ -247,9 +249,9 @@ This command will generate a test set consisting of json files containing expect
 After the generation of a test set, linear coefficients for each force direction can be determined by running the following python script:
 
 ```python
-python optimize.py
+python optimize.py -y [norm|dist]
 ```
-This script scans through each json file in the test set and fits a linear least squares curve to the displacements vs expected force data. These coefficients can then be placed in the fscale[] list in the vs_test_force.py and vs_force_pca.py scripts.
+This script scans through each json file in the test set and fits a linear least squares curve to the displacements vs expected force data. These coefficients can then be placed in the fscale[] list in the vs_test_force.py and vs_force_pca.py scripts. the "norm" and "dist" options indicated which method to utilize when fitting the curve for the normal force
 
 # Appendix
 
