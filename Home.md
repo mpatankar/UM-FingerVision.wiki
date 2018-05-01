@@ -181,9 +181,6 @@ In an attempt to combat this issue, a second algorithm was implemented to better
 3. all the distance^2 values are averaged and the square root of the result is taken (obtaining the standard deviation of the dot distances from the shear center).
 4. This standard deviation is correlated with a normal force measurement on the sensor
 
-![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_12.png)
-*Figure 12: Sample Axis given by PCA analysis*
-
 # Usage Guide
 A more detailed description of the function of the code can be found in this repository's readme: https://github.com/mpatankar/UM-FingerVision
 
@@ -221,8 +218,8 @@ where the "norm" option will calculate normal forces based of the norm of the x 
 
 In order to calibrate the sensor, a holding block and a set of tilted holders must be manufactured.  These calibration blocks were manufactured in the Form2. The holding block mounts to the fingertip via two 8-32 X 3/8 Socket Head Cap screws. This block then fits into the set of tilted holding blocks which angle the fingertip at 15,30 and 45 degrees in either one or two axis. Along with rotation of the holding block, this generates 13 possible configurations of the calibration set, shown in figure 13. 
 
-![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_13.png)
-*Figure 13: Set of Calibration blocks used to angle the fingertip*
+![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_12.png)
+*Figure 12: Set of Calibration blocks used to angle the fingertip*
 
 In order to calibrate, several masses should be selected and weighted. A set of calibration tests can be constructed by choosing one such mass and one calibration block. Then the data for the given calibration test is to be inputted into a config file test_config.json. Each calibration configuration is represented by a json list of 4 floats: mass of the weight in grams, rotation of the sensor in the x direction (in degrees), rotation of the sensor in the y direction (in degrees), torque on the sensor. Although torque is included in the configuration file, no calibration is currently being done on torque measurements. The following is an example of the json file for a small test set:
 
