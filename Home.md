@@ -206,7 +206,7 @@ roscd  fv_standalone
 rosrun fv_standalone fv_node
 ```
 
-Currently, the publisher node must be run on the Raspberry Pi 3 as there is not a form of video streaming implemented for performing the dot tracking elsewhere.
+Currently, the publisher node must be run on the Raspberry Pi 3 with a monitor display as currently there is not a form of video streaming implemented for performing the dot tracking elsewhere. The publisher node also has a bit of a user interface. Pressing the 'c' key will bring up a series of sliders for adjusting the intensity thresholds and noise filtering of raw images. Pressing 'c' while the sliders are present will re-calibrate the tracked dots and zero displacements. Pressing the 'p' key saves the current parameters of the simple_blob_tracker4.cpp program and stores it in a YAML file. Pressing the 'l' key loads the parameter file.
 
 The subscriber node can be run with the following command: 
 
