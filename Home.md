@@ -1,3 +1,17 @@
+- [What is UM FingerVision?](#what-is-um-fingervision-)
+- [Tactile Sensors: A Background](#tactile-sensors--a-background)
+- [Manufacturing](#manufacturing)
+  * [Fingertip Housing](#fingertip-housing)
+  * [Fisheye lens](#fisheye-lens)
+  * [Fingertip Front Panel](#fingertip-front-panel)
+  * [Silicone molds](#silicone-molds)
+  * [Silicone Layup](#silicone-layup)
+- [Assembly](#assembly)
+- [Hardware](#hardware)
+- [Algorithmic Operating Principles](#algorithmic-operating-principles)
+- [Calibration](#calibration)
+- [Appendix](#appendix)
+
 # What is UM FingerVision?
 
 The UM FingerVision project is a concept for a low cost camera based sensor used to detect shear and normal forces on a robotic gripper. The project at University of Michigan is an extension and redesign of the original [FingerVision](http://akihikoy.net/notes/?project%2FFingerVision) module designed by Chris Atkeson and Akihiko Yamaguchi at Carnegie Mellon University [1]. 
