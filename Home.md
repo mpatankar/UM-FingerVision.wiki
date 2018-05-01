@@ -204,6 +204,8 @@ roscd  fv_standalone
 rosrun fv_standalone fv_node
 ```
 
+Currently, the publisher node must be run on the Raspberry Pi 3 as there is not a form of video streaming implemented for performing the dot tracking elsewhere.
+
 The subscriber node can be run with the following command: 
 
 ```python
@@ -211,12 +213,7 @@ cd fv_standalone/src
 python vs_test_force.py -y [norm|dist]
 ```
 
-For the PCA implementation of the algorithm:
-```python
-python vs_force_pca.py
-```
-
-These programs currently print the results of the force calculations. Although a separate ROS message could be added if the transmission of this data is desired.
+where the "norm" option will calculate normal forces based of the norm of the x and z displacements and the "dist" option will calculate normal forces based of the standard deviation of the distance of dots from the shear center. This program currently print the results of the force calculations. Although a separate ROS message could be added if the transmission of this data is desired.
 
 ## Calibrating the sensor
 
@@ -225,7 +222,20 @@ In order to calibrate the sensor, a holding block and a set of tilted holders mu
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_13.png)
 *Figure 13: Set of Calibration blocks used to angle the fingertip*
 
-In order to calibrate, several masses should be selected and weighted. A set of calibration tests can be constructed by choosing one such mass and one calibration block. Then the data for the given calibration test is to be inputted into a config file test_config.json. Each calibration configuration is represented by a json list of 4 floats: mass of the weight in grams, rotation of the sensor in the x direction (in degrees), rotation of the sensor in the y direction (in degrees), torque on the sensor. Although torque is included in the configuration file, no calibration is currently being done on torque measurements.  Once the tests are saved in the config file, a test set can be generated:
+In order to calibrate, several masses should be selected and weighted. A set of calibration tests can be constructed by choosing one such mass and one calibration block. Then the data for the given calibration test is to be inputted into a config file test_config.json. Each calibration configuration is represented by a json list of 4 floats: mass of the weight in grams, rotation of the sensor in the x direction (in degrees), rotation of the sensor in the y direction (in degrees), torque on the sensor. Although torque is included in the configuration file, no calibration is currently being done on torque measurements. The following is an example of the json file for a small test set:
+
+``` python
+{"tests":[
+[135.6, 0, 0, 0],
+[584.2, 0, 0, 0],
+[685.2, 0, 0, 0],
+[135.6, 15, 0, 0],
+[584.2, 15, 0, 0],
+[685.2, 15, 0, 0]
+]}
+```
+
+Once the tests are saved in the config file, a test set can be generated:
 
 ``` python
 cd fv_standalone/src
