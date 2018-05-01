@@ -1,4 +1,4 @@
-#Page Overview
+# Page Overview
 - [What is UM FingerVision?](#what-is-um-fingervision-)
 - [Tactile Sensors: A Background](#tactile-sensors--a-background)
 - [Manufacturing](#manufacturing)
@@ -12,6 +12,8 @@
 - [Algorithmic Operating Principles](#algorithmic-operating-principles)
   * [Dot Tracking](#dot-tracking)
   * [Force Conversion](#force-conversion)
+- [Usage Guide](#usage-guide)
+  * [Software dependencies](#software-dependencies)
   * [Using the sensor for force measurements](#using-the-sensor-for-force-measurements)
   * [Calibrating the sensor](#calibrating-the-sensor)
 - [Appendix](#appendix)
@@ -179,8 +181,9 @@ In an attempt to combat this issue, a second algorithm was implemented to better
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_12.png)
 *Figure 12: Sample Axis given by PCA analysis*
 
-#How to Use
+# Usage Guide
 
+## Software dependencies
 The algorithm utilizes multiple dependencies, most notably OpenCV for operation with the camera and the ROS kinetic library for passing data between programs. The dependencies are summarized in table 1. 
 
 
@@ -250,4 +253,3 @@ This script scans through each json file in the test set and fits a linear least
 [3] N. J. Ferrier and R. W. Brockett, “Reconstructing the Shape of a Deformable Membrane from Image Data,” The International Journal of Robotics Research, vol. 19, no. 9, pp. 795–816, 2000.
 
 [4] M. Ohka, H. Kobayashi and Y. Mitsuya, "Sensing characteristics of an optical three-axis tactile sensor mounted on a multi-fingered robotic hand," 2005 IEEE/RSJ International Conference on Intelligent Robots and Systems, 2005, pp. 493-498.
-
