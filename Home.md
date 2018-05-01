@@ -182,10 +182,10 @@ In an attempt to combat this issue, a second algorithm was implemented to better
 *Figure 12: Sample Axis given by PCA analysis*
 
 # Usage Guide
+A more detailed description of the function of the code can be found in this repository's readme: https://github.com/mpatankar/UM-FingerVision
 
 ## Software dependencies
-The algorithm utilizes multiple dependencies, most notably OpenCV for operation with the camera and the ROS kinetic library for passing data between programs. The dependencies are summarized in table 1. 
-
+The following software dependencies are required to run the UM version of fingervision:
 
 Table 1: Dependencies required for tactile sensing algorithm
 
@@ -194,9 +194,8 @@ Table 1: Dependencies required for tactile sensing algorithm
 | OpenCV | Image Processing and Blob Detection |
 | ROS Kinetic | Communication between blob detection program |
 
-
 ## Using the sensor for force measurements
-The algorithm operates in two interconnected components. The first is a ROS node constantly publishing the displacement data of the beads in the image. This ROS node can be zeroed periodically to reset the point from which the displacements are calculated. The ROS node can be instantiated with the command:
+The software consists of a ROS publisher node which performs the dot tracking (this is a lightly modified version of the [simple_blob_tracker4](https://github.com/akihikoy/optskin/blob/master/standalone/simple_blob_tracker4.cpp) from Atkeson's and Yamaguchi's fingervision repository The ROS node can be instantiated with the command:
 
 ```python
 roscd  fv_standalone
