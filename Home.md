@@ -40,7 +40,7 @@ The snap fit attachments allow for no fasteners on the component interface, elim
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_2.png)
 [*Figure 2: Mechanical properties of durable resin used in manufacture of fingertip housing*](https://formlabs.com/media/upload/Durable-DataSheet.pdf)
 
-In addition, any manufacturing method for the fingertip must have resolution of 0.05mm or below. The fingertip housing is provided as both [STL](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.STL) and [PRT](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.SLDPLT) files. 
+In addition, any manufacturing method for the fingertip must have resolution of 0.05mm or below. The fingertip housing is provided as both [STL](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.STL) and [PRT](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.SLDPRT) files. 
 
 After the fingertip was printed, it was then sprayed with matte black paint in order to shield the module from external lighting. 
 
