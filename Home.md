@@ -40,7 +40,7 @@ The snap fit attachments allow for no fasteners on the component interface, elim
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_2.png)
 [*Figure 2: Mechanical properties of durable resin used in manufacture of fingertip housing*](https://formlabs.com/media/upload/Durable-DataSheet.pdf)
 
-In addition, any manufacturing method for the fingertip must have resolution of 0.05mm or below. The fingertip housing is provided as both [STL](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.STL) and [PRT](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.SRDPLT) files. 
+In addition, any manufacturing method for the fingertip must have resolution of 0.05mm or below. The fingertip housing is provided as both [STL](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.STL) and [PRT](https://github.com/mpatankar/UM-FingerVision/raw/master/cad/fingercamera.SLDPLT) files. 
 
 After the fingertip was printed, it was then sprayed with matte black paint in order to shield the module from external lighting. 
 
@@ -144,7 +144,7 @@ Thus, to extract normal forces reliably, two algorithms were implemented. The fi
 2. The displacement is multiplied by a predetermined constant to get the local normal force: fy=cy *dy
 3. The local normal forces are averaged to get a global normal force
 
-This approach works particularly well when pure normal forces are applied (Figure 11.a) as a positive normal force will be registered, but zero shear forces are measured as the average displacements cancel each other out. However, the normal force measurement is less accurate, or even erroneous when shear forces are present. If for example a pure shear is applied (Figure 11.b) the sensor will register a positive normal force even when no normal forces are present.
+This approach works particularly well when pure normal forces are applied (Figure 11 left) as a positive normal force will be registered, but zero shear forces are measured as the average displacements cancel each other out. However, the normal force measurement is less accurate, or even erroneous when shear forces are present. If for example a pure shear is applied (Figure 11 center) the sensor will register a positive normal force even when no normal forces are present.
 
 ![](https://github.com/mpatankar/UM-FingerVision/raw/master/images/Figure_11.png)
 *Figure 11: Four beads under pure normal force (left), Four beads under pure shear (center), Four beads under shear and normal force (right)*
